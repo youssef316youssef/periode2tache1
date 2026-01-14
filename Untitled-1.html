@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVT - Denture et Régime Alimentaire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c8c5a 0%, #3aa96b 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background-color: #e9f5ef;
+            border-bottom: 2px solid #2c8c5a;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-right: 1px solid #d0e6dc;
+        }
+        
+        .tab:last-child {
+            border-right: none;
+        }
+        
+        .tab:hover {
+            background-color: #d4eee2;
+        }
+        
+        .tab.active {
+            background-color: #2c8c5a;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section-title {
+            color: #2c8c5a;
+            border-bottom: 2px solid #e0f0e8;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .step-box {
+            background-color: #f0f9f4;
+            border-left: 5px solid #3aa96b;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #2c8c5a;
+            font-size: 1.3rem;
+        }
+        
+        .step-number {
+            background-color: #3aa96b;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .teeth-example {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .animal-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .animal-header {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .carnivore .animal-header {
+            background-color: #e74c3c;
+        }
+        
+        .herbivore .animal-header {
+            background-color: #2c8c5a;
+        }
+        
+        .animal-body {
+            padding: 20px;
+        }
+        
+        .teeth-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .teeth-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .teeth-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .teeth-icon {
+            margin-right: 10px;
+            color: #3aa96b;
+        }
+        
+        .exercise-container {
+            background-color: #f8fdfa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #d4eee2;
+        }
+        
+        .exercise-title {
+            color: #2c8c5a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .exercise-title i {
+            margin-right: 10px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 20px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .option:hover {
+            border-color: #3aa96b;
+            background-color: #f0f9f4;
+        }
+        
+        .option.selected {
+            border-color: #3aa96b;
+            background-color: #e8f7ef;
+            font-weight: bold;
+        }
+        
+        .option.correct {
+            border-color: #2c8c5a;
+            background-color: #d4f3e3;
+        }
+        
+        .option.incorrect {
+            border-color: #e74c3c;
+            background-color: #fdeaea;
+        }
+        
+        .matching-exercise {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .matching-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .matching-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            cursor: move;
+            transition: all 0.2s;
+        }
+        
+        .matching-item:hover {
+            border-color: #3aa96b;
+            background-color: #f0f9f4;
+        }
+        
+        .matching-item.matched {
+            border-style: solid;
+            border-color: #2c8c5a;
+            background-color: #e8f7ef;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            background-color: #3aa96b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #2c8c5a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-check {
+            background-color: #3498db;
+        }
+        
+        .btn-check:hover {
+            background-color: #2980b9;
+        }
+        
+        .result-box {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result-box.correct {
+            background-color: #d4f3e3;
+            border-left: 5px solid #2c8c5a;
+            display: block;
+        }
+        
+        .result-box.incorrect {
+            background-color: #fdeaea;
+            border-left: 5px solid #e74c3c;
+            display: block;
+        }
+        
+        .feedback {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feedback i {
+            margin-right: 10px;
+        }
+        
+        .correction {
+            margin-left: 25px;
+        }
+        
+        .skull-img {
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-exercise {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .table-exercise th, .table-exercise td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        .table-exercise th {
+            background-color: #f0f9f4;
+            color: #2c8c5a;
+        }
+        
+        .table-exercise input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .table-exercise input:focus {
+            outline: none;
+            border-color: #3aa96b;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #3aa96b;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .completion-message {
+            text-align: center;
+            padding: 30px;
+            background-color: #f0f9f4;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .completion-message i {
+            font-size: 3rem;
+            color: #2c8c5a;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .teeth-example, .matching-exercise {
+                flex-direction: column;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                border-right: none;
+                border-bottom: 1px solid #d0e6dc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sciences de la Vie et de la Terre</h1>
+            <div class="subtitle">Établir le lien entre la denture d'un animal et son régime alimentaire</div>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="modelage">Modelage de la tâche</div>
+            <div class="tab" data-tab="pratique">Pratique guidée collective</div>
+        </div>
+        
+        <!-- Modelage de la tâche -->
+        <div id="modelage" class="tab-content active">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Modelage de la tâche</h2>
+            
+            <div class="step-box">
+                <div class="step-title">
+                    <div class="step-number">1</div>
+                    <h3>Identifier les indices d'adaptation</h3>
+                </div>
+                <p>Afin de réaliser ma tâche, je dois identifier les indices d'adaptation spécifiques à un régime alimentaire d'un animal à partir de sa denture.</p>
+                <p><strong>Objectif :</strong> Établir le lien entre la denture d'un animal et son régime alimentaire.</p>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-title">
+                    <div class="step-number">2</div>
+                    <h3>Étapes à suivre</h3>
+                </div>
+                <p>Pour identifier les indices d'adaptation de la denture à un régime alimentaire, on doit réaliser les étapes ci-dessous :</p>
+                
+                <div style="margin: 20px 0;">
+                    <div style="background-color: #e8f7ef; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <h4 style="color: #2c8c5a; margin-bottom: 8px;"><i class="fas fa-search"></i> 1ère étape</h4>
+                        <p>Préciser si la denture est <strong>complète</strong> ou <strong>incomplète</strong>.</p>
+                    </div>
+                    
+                    <div style="background-color: #e8f7ef; padding: 15px; border-radius: 8px;">
+                        <h4 style="color: #2c8c5a; margin-bottom: 8px;"><i class="fas fa-clipboard-list"></i> 2ème étape</h4>
+                        <p>Relever les indices spécifiques à un régime alimentaire relatif aux :</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Incisives</strong></li>
+                            <li><strong>Canines</strong></li>
+                            <li><strong>Molaires et prémolaires</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="color: #2c8c5a; margin: 25px 0 15px 0;">Exemples d'adaptation de la denture</h3>
+            
+            <div class="teeth-example">
+                <div class="animal-card carnivore">
+                    <div class="animal-header">
+                        <i class="fas fa-paw"></i> Carnivore : Le Chien
+                    </div>
+                    <div class="animal-body">
+                        <p><strong>Denture :</strong> Complète (tous les types de dents)</p>
+                        <ul class="teeth-list">
+                            <li><i class="fas fa-tooth teeth-icon"></i> <strong>Incisives :</strong> Petites et pointues - servent à couper la viande et racler les os</li>
+                            <li><i class="fas fa-tooth teeth-icon"></i> <strong>Canines :</strong> Longues et pointues - servent à attraper une proie et déchirer la viande</li>
+                            <li><i class="fas fa-tooth teeth-icon"></i> <strong>Molaires et prémolaires :</strong> Tranchantes avec des crêtes - servent à écraser la viande et les os</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="animal-card herbivore">
+                    <div class="animal-header">
+                        <i class="fas fa-paw"></i> Herbivore : Le Lapin
+                    </div>
+                    <div class="animal-body">
+                        <p><strong>Denture :</strong> Incomplète (pas de canines)</p>
+                        <ul class="teeth-list">
+                            <li><i class="fas fa-tooth teeth-icon"></i> <strong>Incisives :</strong> Croissance continue</li>
+                            <li><i class="fas fa-tooth teeth-icon"></i> <strong>Canines :</strong> Absentes</li>
+                            <li><i class="fas fa-tooth teeth-icon"></i> <strong>Molaires et prémolaires :</strong> Table d'usure - servent à broyer la matière végétale</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-title">
+                    <div class="step-number">3</div>
+                    <h3>Exemple : La denture du cheval</h3>
+                </div>
+                <p>Observons maintenant un autre exemple : la denture du cheval.</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="background-color: #f0f9f4; display: inline-block; padding: 20px; border-radius: 10px;">
+                        <i class="fas fa-horse-head" style="font-size: 4rem; color: #8b4513;"></i>
+                        <h4 style="margin-top: 10px; color: #2c8c5a;">Crâne de cheval</h4>
+                    </div>
+                </div>
+                <p>Le cheval est un <strong>herbivore non ruminant</strong>. Sa denture est adaptée à son régime alimentaire :</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Incisives pour couper l'herbe</li>
+                    <li>Molaires et prémolaires avec table d'usure pour broyer les végétaux</li>
+                    <li>Pas de canines (ou très petites chez certains mâles)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Pratique guidée collective -->
+        <div id="pratique" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> Pratique guidée collective</h2>
+            
+            <p>Nous allons maintenant vérifier si vous avez compris comment établir la relation entre la denture d'un animal et son régime alimentaire.</p>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <div class="exercise-container">
+                <!-- Question 1 -->
+                <div class="question" id="q1">
+                    <div class="question-text">1. Chez un herbivore, la denture est :</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">a. Complète</div>
+                        <div class="option" data-correct="true">b. Incomplète</div>
+                    </div>
+                    <button class="btn btn-check" onclick="checkAnswer(1)">Vérifier</button>
+                    <div class="result-box" id="result1"></div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="question" id="q2">
+                    <div class="question-text">2. Reliez chaque indice d'adaptation à la dent d'un carnivore correspondante :</div>
+                    
+                    <div class="matching-exercise">
+                        <div class="matching-column">
+                            <h4 style="color: #2c8c5a; margin-bottom: 15px;">Indices d'adaptation</h4>
+                            <div class="matching-item" data-match="b">1. Longues et pointues</div>
+                            <div class="matching-item" data-match="a">2. Petites et pointues</div>
+                            <div class="matching-item" data-match="c">3. Tranchantes avec des crêtes</div>
+                        </div>
+                        
+                        <div class="matching-column">
+                            <h4 style="color: #2c8c5a; margin-bottom: 15px;">Dents de carnivore</h4>
+                            <div class="matching-item" data-match="a">a. Incisives</div>
+                            <div class="matching-item" data-match="b">b. Canines</div>
+                            <div class="matching-item" data-match="c">c. Molaires et prémolaires</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-check" onclick="checkMatching(2)">Vérifier</button>
+                    <div class="result-box" id="result2"></div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="question" id="q3">
+                    <div class="question-text">3. Déterminez le régime alimentaire correspondant aux indices suivants :</div>
+                    <ul style="margin-left: 20px; margin-bottom: 15px;">
+                        <li>Molaires et prémolaires avec des tables d'usure</li>
+                        <li>Absence des incisives supérieures</li>
+                    </ul>
+                    
+                    <div class="options">
+                        <div class="option" data-correct="false">Carnivore</div>
+                        <div class="option" data-correct="true">Herbivore ruminant</div>
+                        <div class="option" data-correct="false">Omnivore</div>
+                    </div>
+                    <button class="btn btn-check" onclick="checkAnswer(3)">Vérifier</button>
+                    <div class="result-box" id="result3"></div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="question" id="q4">
+                    <div class="question-text">4. Observez le crâne ci-dessous et répondez par Vrai ou Faux :</div>
+                    
+                    <div style="text-align: center; margin: 20px 0;">
+                        <div style="background-color: #f0f9f4; display: inline-block; padding: 20px; border-radius: 10px;">
+                            <i class="fas fa-skull" style="font-size: 4rem; color: #8b4513;"></i>
+                            <h4 style="margin-top: 10px; color: #2c8c5a;">Crâne d'un animal herbivore</h4>
+                        </div>
+                    </div>
+                    
+                    <table class="table-exercise">
+                        <tr>
+                            <th>Affirmation</th>
+                            <th>Vrai</th>
+                            <th>Faux</th>
+                        </tr>
+                        <tr>
+                            <td>a. Une denture incomplète</td>
+                            <td><input type="radio" name="q4a" value="true" data-correct="true"></td>
+                            <td><input type="radio" name="q4a" value="false"></td>
+                        </tr>
+                        <tr>
+                            <td>b. Des canines longues et pointues</td>
+                            <td><input type="radio" name="q4b" value="true"></td>
+                            <td><input type="radio" name="q4b" value="false" data-correct="true"></td>
+                        </tr>
+                        <tr>
+                            <td>c. Molaires avec table d'usure</td>
+                            <td><input type="radio" name="q4c" value="true" data-correct="true"></td>
+                            <td><input type="radio" name="q4c" value="false"></td>
+                        </tr>
+                    </table>
+                    
+                    <button class="btn btn-check" onclick="checkTable(4)">Vérifier</button>
+                    <div class="result-box" id="result4"></div>
+                </div>
+                
+                <!-- Question 5 -->
+                <div class="question" id="q5">
+                    <div class="question-text">5. Complétez le tableau ci-dessous par ce qui convient :</div>
+                    
+                    <table class="table-exercise">
+                        <tr>
+                            <th>Indice d'adaptation</th>
+                            <th>Régime alimentaire</th>
+                        </tr>
+                        <tr>
+                            <td>Canines longues et pointues</td>
+                            <td><input type="text" id="input5a" placeholder="Tapez votre réponse"></td>
+                        </tr>
+                        <tr>
+                            <td>Molaires et prémolaires avec des tables d'usure</td>
+                            <td><input type="text" id="input5b" placeholder="Tapez votre réponse"></td>
+                        </tr>
+                    </table>
+                    
+                    <button class="btn btn-check" onclick="checkInputs(5)">Vérifier</button>
+                    <div class="result-box" id="result5"></div>
+                </div>
+            </div>
+            
+            <div class="completion-message" id="completion">
+                <i class="fas fa-trophy"></i>
+                <h3>Félicitations !</h3>
+                <p>Vous avez terminé tous les exercices de la pratique guidée.</p>
+                <p>Vous maîtrisez maintenant les concepts liant la denture d'un animal à son régime alimentaire.</p>
+                <button class="btn" onclick="resetExercises()">Recommencer les exercices</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestion des onglets
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                // Mettre à jour les onglets
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Afficher le contenu correspondant
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === targetTab) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Variables pour suivre la progression
+        let completedExercises = 0;
+        const totalExercises = 5;
+        
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const progress = (completedExercises / totalExercises) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            
+            // Afficher le message de félicitations si tous les exercices sont terminés
+            if (completedExercises === totalExercises) {
+                document.getElementById('completion').style.display = 'block';
+            }
+        }
+        
+        // Vérifier les réponses pour les questions à choix multiples
+        function checkAnswer(questionNum) {
+            const question = document.getElementById(`q${questionNum}`);
+            const options = question.querySelectorAll('.option');
+            const resultBox = document.getElementById(`result${questionNum}`);
+            
+            let correct = false;
+            let selectedOption = null;
+            
+            options.forEach(option => {
+                if (option.classList.contains('selected')) {
+                    selectedOption = option;
+                    if (option.getAttribute('data-correct') === 'true') {
+                        correct = true;
+                    }
+                }
+            });
+            
+            if (!selectedOption) {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-exclamation-circle"></i> Veuillez sélectionner une réponse avant de vérifier.</div>`;
+                resultBox.className = 'result-box incorrect';
+                return;
+            }
+            
+            if (correct) {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-check-circle"></i> Correct !</div>
+                                       <div class="correction">${getCorrectionText(questionNum)}</div>`;
+                resultBox.className = 'result-box correct';
+                
+                // Marquer l'exercice comme terminé s'il ne l'était pas déjà
+                if (!question.classList.contains('completed')) {
+                    question.classList.add('completed');
+                    completedExercises++;
+                    updateProgress();
+                }
+            } else {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-times-circle"></i> Réponse incorrecte</div>
+                                       <div class="correction">${getCorrectionText(questionNum)}</div>`;
+                resultBox.className = 'result-box incorrect';
+            }
+            
+            // Mettre en évidence les bonnes et mauvaises réponses
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+                if (option.getAttribute('data-correct') === 'true') {
+                    option.classList.add('correct');
+                } else if (option.classList.contains('selected')) {
+                    option.classList.add('incorrect');
+                }
+            });
+        }
+        
+        // Vérifier l'exercice d'association
+        function checkMatching(questionNum) {
+            const resultBox = document.getElementById(`result${questionNum}`);
+            const matchingItems = document.querySelectorAll('.matching-item');
+            
+            let allCorrect = true;
+            let matchedPairs = 0;
+            
+            // Vérifier chaque paire
+            matchingItems.forEach(item => {
+                const matchValue = item.getAttribute('data-match');
+                const isMatched = item.classList.contains('matched');
+                
+                if (isMatched) {
+                    matchedPairs++;
+                    // Trouver l'élément correspondant
+                    const correspondingItem = document.querySelector(`.matching-item[data-match="${matchValue}"]:not(.matched)`);
+                    
+                    if (correspondingItem && correspondingItem.textContent.includes(matchValue)) {
+                        item.classList.add('correct');
+                        correspondingItem.classList.add('correct');
+                    } else {
+                        item.classList.add('incorrect');
+                        allCorrect = false;
+                    }
+                }
+            });
+            
+            // Vérifier si toutes les paires sont correctement associées
+            if (matchedPairs === 6 && allCorrect) {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-check-circle"></i> Parfait ! Toutes les associations sont correctes.</div>`;
+                resultBox.className = 'result-box correct';
+                
+                // Marquer l'exercice comme terminé s'il ne l'était pas déjà
+                const question = document.getElementById(`q${questionNum}`);
+                if (!question.classList.contains('completed')) {
+                    question.classList.add('completed');
+                    completedExercises++;
+                    updateProgress();
+                }
+            } else {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-times-circle"></i> Certaines associations sont incorrectes.</div>
+                                       <div class="correction">Les associations correctes sont :<br>
+                                       1. Longues et pointues → Canines<br>
+                                       2. Petites et pointues → Incisives<br>
+                                       3. Tranchantes avec des crêtes → Molaires et prémolaires</div>`;
+                resultBox.className = 'result-box incorrect';
+            }
+        }
+        
+        // Vérifier les réponses du tableau
+        function checkTable(questionNum) {
+            const resultBox = document.getElementById(`result${questionNum}`);
+            const rows = document.querySelectorAll(`#q${questionNum} tr`);
+            
+            let allCorrect = true;
+            let answered = true;
+            
+            rows.forEach((row, index) => {
+                if (index === 0) return; // Ignorer l'en-tête
+                
+                const correctInput = row.querySelector('input[data-correct="true"]');
+                const selectedInput = row.querySelector('input:checked');
+                
+                if (!selectedInput) {
+                    answered = false;
+                } else if (selectedInput !== correctInput) {
+                    allCorrect = false;
+                }
+            });
+            
+            if (!answered) {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-exclamation-circle"></i> Veuillez répondre à toutes les affirmations.</div>`;
+                resultBox.className = 'result-box incorrect';
+                return;
+            }
+            
+            if (allCorrect) {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-check-circle"></i> Correct !</div>
+                                       <div class="correction">a. Vrai - Les herbivores ont généralement une denture incomplète.<br>
+                                       b. Faux - Les herbivores n'ont pas de canines longues et pointues.<br>
+                                       c. Vrai - Les herbivores ont des molaires avec table d'usure pour broyer les végétaux.</div>`;
+                resultBox.className = 'result-box correct';
+                
+                // Marquer l'exercice comme terminé s'il ne l'était pas déjà
+                const question = document.getElementById(`q${questionNum}`);
+                if (!question.classList.contains('completed')) {
+                    question.classList.add('completed');
+                    completedExercises++;
+                    updateProgress();
+                }
+            } else {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-times-circle"></i> Réponse incorrecte</div>
+                                       <div class="correction">Les bonnes réponses sont :<br>
+                                       a. Vrai - Les herbivores ont généralement une denture incomplète.<br>
+                                       b. Faux - Les herbivores n'ont pas de canines longues et pointues.<br>
+                                       c. Vrai - Les herbivores ont des molaires avec table d'usure pour broyer les végétaux.</div>`;
+                resultBox.className = 'result-box incorrect';
+            }
+        }
+        
+        // Vérifier les réponses de type input
+        function checkInputs(questionNum) {
+            const resultBox = document.getElementById(`result${questionNum}`);
+            const input1 = document.getElementById('input5a').value.trim().toLowerCase();
+            const input2 = document.getElementById('input5b').value.trim().toLowerCase();
+            
+            const correct1 = ['carnivore', 'carnivore (carnivore)'];
+            const correct2 = ['herbivore', 'herbivore (herbivore)', 'herbivore ruminant'];
+            
+            let correctCount = 0;
+            
+            if (correct1.includes(input1)) {
+                document.getElementById('input5a').style.backgroundColor = '#d4f3e3';
+                correctCount++;
+            } else {
+                document.getElementById('input5a').style.backgroundColor = '#fdeaea';
+            }
+            
+            if (correct2.includes(input2)) {
+                document.getElementById('input5b').style.backgroundColor = '#d4f3e3';
+                correctCount++;
+            } else {
+                document.getElementById('input5b').style.backgroundColor = '#fdeaea';
+            }
+            
+            if (correctCount === 2) {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-check-circle"></i> Parfait ! Le tableau est correctement complété.</div>`;
+                resultBox.className = 'result-box correct';
+                
+                // Marquer l'exercice comme terminé s'il ne l'était pas déjà
+                const question = document.getElementById(`q${questionNum}`);
+                if (!question.classList.contains('completed')) {
+                    question.classList.add('completed');
+                    completedExercises++;
+                    updateProgress();
+                }
+            } else {
+                resultBox.innerHTML = `<div class="feedback"><i class="fas fa-times-circle"></i> Certaines réponses sont incorrectes.</div>
+                                       <div class="correction">Les bonnes réponses sont :<br>
+                                       - Canines longues et pointues → Carnivore<br>
+                                       - Molaires et prémolaires avec des tables d'usure → Herbivore</div>`;
+                resultBox.className = 'result-box incorrect';
+            }
+        }
+        
+        // Obtenir le texte de correction pour chaque question
+        function getCorrectionText(questionNum) {
+            switch(questionNum) {
+                case 1:
+                    return "Chez un herbivore, la denture est généralement incomplète car il manque souvent les canines.";
+                case 3:
+                    return "Ces indices (molaires avec tables d'usure et absence d'incisives supérieures) sont caractéristiques d'un herbivore ruminant comme la vache.";
+                default:
+                    return "";
+            }
+        }
+        
+        // Réinitialiser tous les exercices
+        function resetExercises() {
+            // Réinitialiser les variables
+            completedExercises = 0;
+            
+            // Réinitialiser la barre de progression
+            document.getElementById('progress').style.width = '0%';
+            
+            // Cacher le message de félicitations
+            document.getElementById('completion').style.display = 'none';
+            
+            // Réinitialiser toutes les questions
+            for (let i = 1; i <= totalExercises; i++) {
+                const question = document.getElementById(`q${i}`);
+                question.classList.remove('completed');
+                
+                // Réinitialiser les options
+                const options = question.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Réinitialiser les boîtes de résultat
+                const resultBox = document.getElementById(`result${i}`);
+                resultBox.className = 'result-box';
+                resultBox.innerHTML = '';
+                
+                // Réinitialiser les éléments d'association
+                if (i === 2) {
+                    const matchingItems = question.querySelectorAll('.matching-item');
+                    matchingItems.forEach(item => {
+                        item.classList.remove('matched', 'correct', 'incorrect');
+                    });
+                }
+                
+                // Réinitialiser les tableaux
+                if (i === 4) {
+                    const inputs = question.querySelectorAll('input[type="radio"]');
+                    inputs.forEach(input => input.checked = false);
+                }
+                
+                // Réinitialiser les champs de saisie
+                if (i === 5) {
+                    document.getElementById('input5a').value = '';
+                    document.getElementById('input5b').value = '';
+                    document.getElementById('input5a').style.backgroundColor = '';
+                    document.getElementById('input5b').style.backgroundColor = '';
+                }
+            }
+        }
+        
+        // Initialisation : ajouter des événements aux options
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ajouter des événements aux options de choix multiples
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Désélectionner les autres options dans la même question
+                    const parentQuestion = this.closest('.question');
+                    const siblings = parentQuestion.querySelectorAll('.option');
+                    siblings.forEach(sibling => sibling.classList.remove('selected'));
+                    
+                    // Sélectionner cette option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Ajouter des événements aux éléments d'association
+            const matchingItems = document.querySelectorAll('.matching-item');
+            matchingItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('matched');
+                });
+                
+                // Permettre le glisser-déposer sur mobile
+                item.setAttribute('draggable', 'true');
+                item.addEventListener('dragstart', handleDragStart);
+                item.addEventListener('dragover', handleDragOver);
+                item.addEventListener('drop', handleDrop);
+            });
+        });
+        
+        // Fonctions pour le glisser-déposer
+        let draggedItem = null;
+        
+        function handleDragStart(e) {
+            draggedItem = this;
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', this.innerHTML);
+        }
+        
+        function handleDragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            return false;
+        }
+        
+        function handleDrop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+            
+            if (draggedItem !== this) {
+                // Échanger les contenus
+                const draggedContent = draggedItem.innerHTML;
+                draggedItem.innerHTML = this.innerHTML;
+                this.innerHTML = draggedContent;
+                
+                // Échanger les attributs data-match
+                const draggedMatch = draggedItem.getAttribute('data-match');
+                draggedItem.setAttribute('data-match', this.getAttribute('data-match'));
+                this.setAttribute('data-match', draggedMatch);
+            }
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
